@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EthicaNet – Digital Sustainability</title>
+  <style>
+    body {
+      font-family: 'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif;
+      margin: 0;
+      background: #ffffff;
+      color: #4a654a;
+      line-height: 1.6;
+    }
+    header {
+      background: #d8efd8;
+      color: #3b703b;
+      padding: 2rem;
+    }
+    header h1 { margin: 0; font-family: 'Nunito', sans-serif; }
+    header p { max-width: 800px; font-family: 'Nunito', sans-serif; }
+    main {
+      padding: 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section {
+      background: #eef7ee;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    h2 { margin-top: 0; font-family: 'Nunito', sans-serif; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: #f1faf1;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.4rem;
+      margin-top: 0.2rem;
+      border-radius: 4px;
+      border: none;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1rem;
+      background: #a8e6a1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+    button:hover { background: #8dd48d; }
+    footer {
+      text-align: centre;
+      padding: 1.5rem;
+      background: #d8efd8;
+      font-size: 0.9rem;
+    }
+    .metric {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #3b703b;
+    }
+    .metric-desc {
+      font-size: 0.9rem;
+      color: #567856;
+      margin-top: 0.2rem;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <h1>EthicaNet</h1>
+  <p>A digital sustainability model applying mathematical and scientific principles to promote ethical and responsible digital practices.</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>Community Digital Sustainability Dashboard</h2>
+    <div class="grid">
+      <div class="card">
+        <p>Digital Load Index</p>
+        <div id="dli" class="metric">–</div>
+        <div class="metric-desc">Shows how much digital activity you are doing compared to healthy usage.</div>
+      </div>
+      <div class="card">
+        <p>Privacy Risk Score</p>
+        <div id="prs" class="metric">–</div>
+        <div class="metric-desc">Indicates potential exposure of sensitive personal data.</div>
+      </div>
+      <div class="card">
+        <p>Misinformation Risk</p>
+        <div id="misinfo" class="metric">–</div>
+        <div class="metric-desc">Represents the chance of spreading or encountering false information.</div>
+      </div>
+      <div class="card">
+        <p>Digital Equity Index</p>
+        <div id="dei" class="metric">–</div>
+        <div class="metric-desc">Measures fairness and access to devices and connectivity.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ethical Behaviour Simulator</h2>
+    <p>Adjust the values below to observe how individual digital behaviour impacts sustainability indicators.</p>
+
+    <label>Daily Screen Time (hours)</label>
+    <input type="number" id="screenTime" value="6" />
+
+    <label>Primary App Type</label>
+    <select id="appType">
+      <option value="1.5">Social Media</option>
+      <option value="1.2">Entertainment</option>
+      <option value="0.9">Work</option>
+      <option value="0.7">Education</option>
+    </select>
+
+    <label>Offline Rest Time (hours)</label>
+    <input type="number" id="restTime" value="8" />
+
+    <label>Data Sensitivity Level (1–5)</label>
+    <input type="number" id="dataSensitivity" value="3" min="1" max="5" />
+
+    <label>Verification Habit (%)</label>
+    <input type="number" id="verification" value="60" min="0" max="100" />
+
+    <label>Device & Internet Access Score (%)</label>
+    <input type="number" id="access" value="80" min="0" max="100" />
+
+    <button onclick="calculateMetrics()">Calculate Sustainability Metrics</button>
+  </section>
+
+  <section>
+    <h2>Ethical Design Principles</h2>
+    <ul>
+      <li><strong>Transparency:</strong> All metrics are derived from visible mathematical formulas.</li>
+      <li><strong>Responsibility:</strong> Users retain control over all input data.</li>
+      <li><strong>Fairness:</strong> Digital equity is prioritised through weighted indices.</li>
+      <li><strong>Sustainability:</strong> Emphasises long-term wellbeing over short-term engagement.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  EthicaNet – Educational digital sustainability model
+</footer>
+
+<script>
+  function calculateMetrics() {
+    const screenTime = parseFloat(document.getElementById('screenTime').value);
+    const appFactor = parseFloat(document.getElementById('appType').value);
+    const restTime = parseFloat(document.getElementById('restTime').value);
+    const sensitivity = parseFloat(document.getElementById('dataSensitivity').value);
+    const verification = parseFloat(document.getElementById('verification').value) / 100;
+    const access = parseFloat(document.getElementById('access').value) / 100;
+
+    const dli = ((screenTime * appFactor) / restTime).toFixed(2);
+    const prs = (sensitivity * (1 - verification)).toFixed(2);
+    const misinfo = (1 - verification).toFixed(2);
+    const dei = (0.4 * access + 0.35 * access + 0.25 * access).toFixed(2);
+
+    document.getElementById('dli').textContent = dli;
+    document.getElementById('prs').textContent = prs;
+    document.getElementById('misinfo').textContent = misinfo;
+    document.getElementById('dei').textContent = dei;
+  }
+</script>
+
+</body>
+</html>
